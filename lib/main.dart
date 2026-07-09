@@ -53,9 +53,9 @@ class _ImmersiveWebWrapperState extends State<ImmersiveWebWrapper> {
     _controller = WebViewController()
       ..setJavaScriptMode(JavaScriptMode.unrestricted)
       ..setBackgroundColor(const Color(0x00000000))
-      ..setOnScrollPositionChange((int x, int y) {
+      ..setOnScrollPositionChange((ScrollPositionChange positionChange) {
         setState(() {
-          _isAtTop = y == 0;
+          _isAtTop = positionChange.y == 0;
         });
       })
       ..setNavigationDelegate(
